@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single-File QR Code Generator</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        #container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 300px;
+        }
+
+        h1 {
+            color: #343a40;
+            margin-bottom: 25px;
+        }
+
+        #text-input {
+            width: 90%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ced4da;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        #generate-button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        #generate-button:hover {
+            background-color: #0056b3;
+        }
+
+        #qrcode {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1>✨ QR Code Generator</h1>
+        <input type="text" id="text-input" placeholder="Enter text or URL here...">
+        <button id="generate-button">Generate QR Code</button>
+        <div id="qrcode"></div>
+    </div>
+
+    <script>
+        // Get references to the HTML elements
+        const textInput = document.getElementById('text-input');
+        const generateButton = document.getElementById('generate-button');
+        const qrcodeDiv = document.getElementById('qrcode');
+
+        // Function to generate the QR code
+        function generateQRCode() {
+            const data = textInput.value.trim();
+
+            if (data === "") {
+                alert("Please enter text or a URL to generate the QR code.");
+                return; 
+            }
+            
+            // 1. Clear any previous QR code (essential for regeneration)
+            qrcodeDiv.innerHTML = ''; 
+
+            // 2. Create a new QR code instance using the library
+            new QRCode(qrcodeDiv, {
+                text: data, // The text/URL to encode
+                width: 200, 
+                height: 200,
+                colorDark : "#000000",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        }
+
+        // Attach the function to the button click event
+        generateButton.addEventListener('click', generateQRCode);
+
+        // Optional: Also generate on pressing the Enter key
+        textInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                generateQRCode();
+            }
+        });
+    </script>
+</body>
+</html>
